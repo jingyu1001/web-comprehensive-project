@@ -76,5 +76,9 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
+# 例外：package-lock.json 属于 *.log 模式的误伤，锁定依赖版本必须入库
+!package-lock.json
+!test/package-lock.json
+
 # ---------- 敏感/本地配置（按需自行调整）----------
 # backend/src/main/resources/application-local.properties

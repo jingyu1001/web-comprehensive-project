@@ -47,6 +47,36 @@
             <version>2.0.0</version>
         </dependency>
 		
+		<!-- MyBatis-Plus：讲义用 mybatis-plus-spring-boot3-starter 3.5.9，
+		     但本项目父工程是 Spring Boot 4.1.1，3.x starter 只在 Boot 3 上生效，
+		     因此改用官方为 Boot 4 提供的 starter（3.5.13 起提供，无 3.5.9 版本） -->
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+			<version>3.5.17</version>
+		</dependency>
+		
+		<!-- MyBatis-Spring-Boot：讲义写 3.0.4 对应 Boot 3.x，Boot 4 用 4.1.0 -->
+		<dependency>
+			<groupId>org.mybatis.spring.boot</groupId>
+			<artifactId>mybatis-spring-boot-starter</artifactId>
+			<version>4.1.0</version>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.mybatis.spring.boot</groupId>
+			<artifactId>mybatis-spring-boot-starter-test</artifactId>
+			<version>4.1.0</version>
+			<scope>test</scope>
+		</dependency>
+		
+		<!-- MySQL 驱动（版本由 Spring Boot 父工程统一管理） -->
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		
 	</dependencies>
 
 	<build>
