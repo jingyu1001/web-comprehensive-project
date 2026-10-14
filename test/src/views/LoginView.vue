@@ -100,7 +100,7 @@ const onSubmit = async (formRef) => {
   await formRef.validate((valid, fields) => {
     if (valid) {
       console.log('校验成功！')
-      // 【新增】提交数据到后端：连同验证码答案一起做用户名密码验证
+
       managerLogin({ ...loginForm }).then((res) => {
         if (res.restState == 1) {
           ElMessage({
@@ -112,12 +112,12 @@ const onSubmit = async (formRef) => {
             message: res.msg,
             type: 'warning'
           })
-          // 验证码为一次性使用（无论校验是否通过都已作废），故失败后一律刷新并清空
+          
           captcha()
           loginForm.code = ''
         }
       }).catch((err) => {
-        // 后端未启动或网络异常时给出明确提示，避免冒成未捕获的 Promise 拒绝
+       
         ElMessage.error('登录请求失败：' + err)
       })
     } else {

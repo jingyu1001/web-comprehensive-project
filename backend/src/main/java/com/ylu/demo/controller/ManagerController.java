@@ -54,7 +54,7 @@ public class ManagerController {
 			Map<String, Object> fail = new HashMap<>();
 			fail.put("restState", 0);
 			fail.put("msg", "验证码错误");
-			fail.put("captchaError", true);   // 前端据此刷新验证码
+			fail.put("captchaError", true);   
 			return fail;
 		}
 
@@ -70,18 +70,14 @@ public class ManagerController {
 		return restMap;
 	}
 
-	// 管理端：图片验证码
 	@RequestMapping("/captcha")
 	public String captcha(HttpServletRequest request) {
 		Captcha captcha = new ArithmeticCaptcha(120, 36);
 		codeMap.put(request.getRemoteAddr(), captcha.text());
 
-		// 验证码生成图片字符串
 		return captcha.toBase64();
 	}
 
-	// 临时自测接口：查询 manager 表全部数据，用于确认数据库连接是否正常
-	// 验证完成后可删除本方法
 	@RequestMapping("/list")
 	public List<ManagerEntity> list() {
 		return managerMapper.selectList(new QueryWrapper<ManagerEntity>());

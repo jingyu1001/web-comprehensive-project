@@ -42,6 +42,9 @@
 # 本次安装 Git 时下载的临时安装包
 /.git-setup/
 
+# DeepSeek Harness 安装/卸载脚本（与充电桩项目无关，不入库）
+/dsh/
+
 # ---------- IDE / 编辑器工作区 ----------
 /.metadata/
 .idea/
