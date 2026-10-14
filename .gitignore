@@ -1,0 +1,80 @@
+# ==========================================================
+#  iCharge 充电桩管理平台 —— 仓库忽略规则
+#  目的：仓库只保存项目内容（backend 源码、数据库脚本、
+#        项目文档、教学资料），不保存安装包与本机工具。
+# ==========================================================
+
+# ---------- 压缩包与安装包（体积大，不进仓库）----------
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.bz2
+*.msi
+*.exe
+*.cxdl
+*.iso
+
+# ---------- 本机解压/安装的开发工具 ----------
+# JDK / Maven / MySQL / HBuilderX / STS / Typora 等
+/jdk-17_windows-x64_bin/
+/apache-maven-3.9.5/
+/mysql-installer-community-8.0.25.0/
+/HBuilderX/
+/sts-4.27.0.RELEASE/
+/Typora/
+
+# Node.js 绿色版解压出来的运行时文件（非项目源码）
+/node_modules/
+/node.exe
+/npm
+/npm.cmd
+/npx
+/npx.cmd
+/corepack
+/corepack.cmd
+/nodevars.bat
+/node_etw_provider.man
+/install_tools.bat
+
+# 本次安装 Git 时下载的临时安装包
+/.git-setup/
+
+# ---------- IDE / 编辑器工作区 ----------
+/.metadata/
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated
+.springBeans
+*.iml
+*.iws
+*.ipr
+nbproject/
+
+# ---------- 构建产物 ----------
+target/
+build/
+out/
+dist/
+!.mvn/wrapper/maven-wrapper.properties
+
+# ---------- 日志与临时文件 ----------
+*.log
+logs/
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---------- 敏感/本地配置（按需自行调整）----------
+# backend/src/main/resources/application-local.properties
