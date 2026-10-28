@@ -54,10 +54,12 @@
 
 <script setup>
 import { reactive, ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { User, Lock, View } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { getCaptcha, managerLogin } from '@/utils/user.js'
 
+const router = useRouter()
 const loginFormRef = ref(null)
 
 const loginForm = reactive({
@@ -68,11 +70,9 @@ const loginForm = reactive({
 
 const captchaBase64 = ref('')
 const captcha = () => {
-  // 讲义第 9 步：验证码接口改为 /manager/captcha，且直接返回图片 base64 字符串
   getCaptcha().then((resp) => {
     captchaBase64.value = resp;
   }).catch(() => {
-    // 明确提示而不是抛出未捕获的 Promise 拒绝（否则会被 webpack 浮层拦成 "Unknown promise rejection reason"）
     ElMessage.error('验证码加载失败，请确认后端已启动（端口 8080）')
   })
 }
@@ -100,20 +100,19 @@ const onSubmit = async (formRef) => {
   }
   await formRef.validate((valid, fields) => {
     if (valid) {
-      // 这里只是 Element Plus 的表单规则（必填、密码长度等）校验通过，
-      // 验证码是否正确由后端 /manager/managerLogin 校验，不能在这里输出“校验成功”
       console.log('表单格式校验通过，正在提交登录请求…')
 
       managerLogin({ ...loginForm }).then((res) => {
         if (res.restState == 1) {
-          // 登录成功：控制台输出后端返回的数据，便于作业截图
           console.log('校验成功！', { res: res.msg, name: res.name, id: res.id, restState: res.restState })
           ElMessage({
             message: res.msg,
             type: 'success'
           })
+
+          // 登录成功后跳转到 HomeView
+          router.push({ name: 'home' })
         } else {
-          // 登录失败（验证码错误 / 用户名或密码错误）：控制台输出失败原因
           console.warn('校验失败：' + res.msg, { res: res.msg, restState: res.restState })
           ElMessage({
             message: res.msg,
