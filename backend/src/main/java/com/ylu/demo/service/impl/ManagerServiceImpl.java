@@ -32,6 +32,11 @@ public class ManagerServiceImpl implements ManagerService {
 		List<ManagerEntity> list = managerMapper.selectList(qw);
 
 		for (ManagerEntity manager : list) {
+			// 登录查询数据库后，在控制台输出查到的记录，格式如：
+			// [id=2, name=刘月鸣, password=135]
+			System.out.println("[id=" + manager.getId() + ", name=" + manager.getName()
+					+ ", password=" + manager.getPassword() + "]");
+
 			if (password.equals(manager.getPassword())) {
 				Map<String, Object> restMap = new HashMap<>();
 				restMap.put("name", manager.getName());

@@ -6,9 +6,6 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
-/**
- * manager 表（管理员）实体类
- */
 @TableName("manager")
 public class ManagerEntity {
 	@TableId(type = IdType.AUTO)

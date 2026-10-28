@@ -28,6 +28,10 @@
 	</scm>
 	<properties>
 		<java.version>17</java.version>
+		<!-- STS 4.27 自带的 m2e 2.7 无法解析 maven-jar-plugin 3.5.x 的 JarMojo，
+		     会在 pom.xml 上报 “Cannot access Key[...MavenProject...] outside of a scoping block”。
+		     这里把 jar 插件固定回 3.4.2（Spring Boot 3.x 长期使用的版本），打包行为不变。 -->
+		<maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
 	</properties>
 	<dependencies>
 		<dependency>

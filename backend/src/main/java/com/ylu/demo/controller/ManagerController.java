@@ -20,10 +20,6 @@ import com.ylu.demo.service.ManagerService;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-/**
- * 管理端：登录验证与图片验证码
- * 注意：登录与验证码功能统一由本控制器处理，访问路径为 /manager/managerLogin 与 /manager/captcha
- */
 @RestController
 @CrossOrigin
 @RequestMapping("/manager")
@@ -35,19 +31,16 @@ public class ManagerController {
 	@Autowired
 	private ManagerMapper managerMapper;
 
-	// 临时存储验证码答案，key=客户端IP，value=验证码答案
 	private static Map<String, String> codeMap = new ConcurrentHashMap<>();
 
-	// 管理端：登录验证
 	@RequestMapping("/managerLogin")
 	public Map<String, Object> managerLogin(@RequestBody Map<String, Object> map, HttpServletRequest request) {
-		// 先校验验证码：与 captcha() 用同一个 key（客户端IP）取出答案比对
+
 		String expected = codeMap.get(request.getRemoteAddr());
 		Object inputCode = map.get("code");
 		boolean captchaOk = expected != null && inputCode != null
 				&& expected.equalsIgnoreCase(inputCode.toString().trim());
-		// 无论本次校验是否通过，都立即作废该验证码：
-		// 防止同一个验证码被反复用于暴力猜测密码（一次性使用）
+
 		codeMap.remove(request.getRemoteAddr());
 
 		if (!captchaOk) {
@@ -65,7 +58,7 @@ public class ManagerController {
 			restMap.put("msg", "用户名或密码错误");
 		} else {
 			restMap.put("restState", 1);
-			restMap.put("msg", "登录成功!返回后端信息：202406024135");
+			restMap.put("msg", "登录成功");
 		}
 		return restMap;
 	}
@@ -80,7 +73,14 @@ public class ManagerController {
 
 	@RequestMapping("/list")
 	public List<ManagerEntity> list() {
-		return managerMapper.selectList(new QueryWrapper<ManagerEntity>());
+		List<ManagerEntity> list = managerMapper.selectList(new QueryWrapper<ManagerEntity>());
+
+		for (ManagerEntity manager : list) {
+			System.out.println("[id=" + manager.getId() + ", name=" + manager.getName()
+					+ ", password=" + manager.getPassword() + "]");
+		}
+
+		return list;
 	}
 
 }
