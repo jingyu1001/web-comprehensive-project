@@ -110,8 +110,8 @@ const onSubmit = async (formRef) => {
             type: 'success'
           })
 
-          // 登录成功后跳转到 HomeView
-          router.push({ name: 'home' })
+          window.sessionStorage.setItem('userName', res.name || loginForm.name)
+          router.push({ name: 'main' })
         } else {
           console.warn('校验失败：' + res.msg, { res: res.msg, restState: res.restState })
           ElMessage({
