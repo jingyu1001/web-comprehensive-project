@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.1</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.ylu</groupId>
+	<artifactId>demo</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>backend</name>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>17</java.version>
+		<!-- STS 4.27 自带的 m2e 2.7 无法解析 maven-jar-plugin 3.5.x 的 JarMojo，
+		     会在 pom.xml 上报 “Cannot access Key[...MavenProject...] outside of a scoping block”。
+		     这里把 jar 插件固定回 3.4.2（Spring Boot 3.x 长期使用的版本），打包行为不变。 -->
+		<maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		
+		<dependency>
+            <groupId>com.pig4cloud.plugin</groupId>
+            <artifactId>easy-captcha</artifactId>
+            <version>2.0.0</version>
+        </dependency>
+		
+		<!-- MyBatis-Plus：讲义用 mybatis-plus-spring-boot3-starter 3.5.9，
+		     但本项目父工程是 Spring Boot 4.1.1，3.x starter 只在 Boot 3 上生效，
+		     因此改用官方为 Boot 4 提供的 starter（3.5.13 起提供，无 3.5.9 版本） -->
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+			<version>3.5.17</version>
+		</dependency>
+
+		<!-- MyBatis-Plus 3.5.9+ 起分页插件 PaginationInnerInterceptor 拆到独立依赖 -->
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-jsqlparser</artifactId>
+			<version>3.5.17</version>
+		</dependency>
+		
+		<!-- MyBatis-Spring-Boot：讲义写 3.0.4 对应 Boot 3.x，Boot 4 用 4.1.0 -->
+		<dependency>
+			<groupId>org.mybatis.spring.boot</groupId>
+			<artifactId>mybatis-spring-boot-starter</artifactId>
+			<version>4.1.0</version>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.mybatis.spring.boot</groupId>
+			<artifactId>mybatis-spring-boot-starter-test</artifactId>
+			<version>4.1.0</version>
+			<scope>test</scope>
+		</dependency>
+		
+		<!-- MySQL 驱动（版本由 Spring Boot 父工程统一管理） -->
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- 显式声明编译级别。
+			     原因：Spring Boot 4 父工程的 maven-compiler-plugin 配置里不再带 <source>/<target>，
+			     编译级别只靠 maven.compiler.* 属性传递；命令行 Maven 能识别属性，
+			     但 IntelliJ IDEA 的 Maven 导入只读取插件级配置，读不到就会把模块语言级别
+			     退回默认的 1.5（Java 5），编译时报 "不支持发行版本 5"。 -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>17</source>
+					<target>17</target>
+					<release>17</release>
+					<encoding>UTF-8</encoding>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
