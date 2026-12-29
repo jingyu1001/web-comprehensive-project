@@ -1,7 +1,9 @@
 import * as echarts from 'echarts'
 
 /**
- * 图表样式集中在这里，数据全部由接口传入（/dashboard/performance、/dashboard/usage），
+ * 图表样式集中在这里，数据全部由接口传入：
+ * /dashboard/performance（销售业绩、各站收入占比）、
+ * /dashboard/usage（电桩利用率）、/dashboard/daily（每日订单与收入趋势）。
  * 前端不再内置任何模拟数据。
  */
 
@@ -205,110 +207,123 @@ export function buildUsageOption(data = {}) {
   }
 }
 
-/** 作业：测试折线图 —— 充电站1 / 充电站2 两条折线 + 本人 effectScatter 散点 */
-export const MY_NAME = '刘月鸣'
+/** 每日趋势：最近有订单的日期，展示订单数与充电收入 */
+export function buildDailyTrendOption(data = {}) {
+  const days = data.days || []
+  const orders = data.orders || []
+  const revenue = data.revenue || []
 
-export function buildTestLineOption(myName = MY_NAME) {
-  const mine = `这是我：${myName}`
   return {
-    color: ['#5470c6', '#b5d63e', '#34495e'],
+    color: ['#5470c6', '#01c871'],
     tooltip: { trigger: 'axis' },
     legend: {
-      data: ['充电站1', '充电站2', mine],
+      data: ['充电订单数', '充电收入(元)'],
       top: 0,
       left: '1%',
       textStyle: { color: '#666666' }
     },
     grid: {
       left: '3%',
-      right: '5%',
+      right: '6%',
       top: '16%',
       bottom: '8%',
       containLabel: true
     },
     xAxis: {
       type: 'category',
-      data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      data: days,
+      boundaryGap: false,
       axisLine: { lineStyle: { color: '#dddddd' } },
       axisTick: { show: false },
       axisLabel: { color: '#666666' }
     },
-    yAxis: {
-      type: 'value',
-      min: 0,
-      max: 400,
-      interval: 100,
-      axisLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: { color: '#666666' },
-      splitLine: { lineStyle: { color: '#eeeeee' } }
-    },
+    yAxis: [
+      {
+        type: 'value',
+        name: '订单数',
+        minInterval: 1,
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: '#666666' },
+        splitLine: { lineStyle: { color: '#eeeeee' } }
+      },
+      {
+        type: 'value',
+        name: '收入(元)',
+        position: 'right',
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: '#666666' },
+        splitLine: { show: false }
+      }
+    ],
     series: [
       {
-        name: '充电站1',
+        name: '充电订单数',
         type: 'line',
         symbol: 'circle',
         symbolSize: 6,
         lineStyle: { color: '#5470c6', width: 2 },
         itemStyle: { color: '#5470c6' },
-        data: [150, 224, 224, 224, 137, 150, 250]
+        data: orders
       },
       {
-        name: '充电站2',
+        name: '充电收入(元)',
         type: 'line',
+        yAxisIndex: 1,
         symbol: 'circle',
         symbolSize: 6,
-        lineStyle: { color: '#b5d63e', width: 2 },
-        itemStyle: { color: '#b5d63e' },
-        data: [240, 240, 324, 120, 100, 137, 354]
-      },
-      {
-        name: mine,
-        type: 'effectScatter',
-        symbolSize: 12,
-        rippleEffect: { brushType: 'stroke', scale: 3.2 },
-        itemStyle: { color: '#34495e' },
-        z: 10,
-        data: [300, 200, 354, 150, 150, 160, 150]
+        lineStyle: { color: '#01c871', width: 2 },
+        itemStyle: { color: '#01c871' },
+        data: revenue
       }
     ]
   }
 }
 
-/** 作业：测试饼图 —— 5 块环形饼图，中心显示本人名字 */
-export function buildTestPieOption(myName = MY_NAME) {
-  const mine = `这是我：${myName}`
+/** 各站收入占比：按充电站收入画环形饼图 */
+export function buildStationRevenuePieOption(data = {}) {
+  const stations = data.stations || []
+  const revenue = data.revenue || []
+  const totalRevenue = Number(data.totalRevenue || 0)
+  const pieData = stations
+    .map((name, index) => ({
+      name,
+      value: Number(revenue[index] || 0)
+    }))
+    .filter((item) => item.value > 0)
+
   return {
     color: ['#5470c6', '#b5d63e', '#34495e', '#ff9f43', '#33cde5'],
-    tooltip: { trigger: 'item' },
+    tooltip: {
+      trigger: 'item',
+      formatter: '{b}<br/>充电收入：{c} 元（{d}%）'
+    },
     legend: {
-      data: ['充电站1', '充电站2', '充电站3', '充电站4', mine],
+      data: pieData.map((item) => item.name),
       top: 0,
       left: 'center',
       textStyle: { color: '#666666' }
     },
     title: {
-      text: mine,
+      text: `¥${totalRevenue.toFixed(2)}`,
+      subtext: '总充电收入',
       left: 'center',
       top: 'center',
-      textStyle: { color: '#1f2d3d', fontSize: 26, fontWeight: 'bold' }
+      textAlign: 'center',
+      textStyle: { color: '#1f2d3d', fontSize: 22, fontWeight: 'bold' },
+      subtextStyle: { color: '#666666', fontSize: 13 }
     },
     series: [
       {
-        name: '充电站收入',
+        name: '充电收入',
         type: 'pie',
         radius: ['43%', '70%'],
         center: ['50%', '56%'],
         avoidLabelOverlap: false,
         label: { show: false },
         labelLine: { show: false },
-        data: [
-          { value: 400, name: '充电站1' },
-          { value: 320, name: '充电站2' },
-          { value: 330, name: '充电站3' },
-          { value: 250, name: '充电站4' },
-          { value: 300, name: mine }
-        ]
+        data: pieData
       }
     ]
   }

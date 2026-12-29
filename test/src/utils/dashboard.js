@@ -8,3 +8,6 @@ export const getDashboardPerformance = () => get('/dashboard/performance')
 
 /** 电桩利用率：按小时统计 */
 export const getDashboardUsage = () => get('/dashboard/usage')
+
+/** 每日订单与收入趋势：最近有订单的 7 天 */
+export const getDashboardDaily = () => get('/dashboard/daily')

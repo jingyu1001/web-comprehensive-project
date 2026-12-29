@@ -42,4 +42,10 @@ public class DashboardController {
 		return dashboardService.getUsage();
 	}
 
+	/** 每日订单与收入趋势（最近有订单的 7 天） */
+	@GetMapping("/daily")
+	public Map<String, Object> daily() {
+		return dashboardService.getDaily();
+	}
+
 }

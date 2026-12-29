@@ -94,13 +94,14 @@ import upload from './images/upload.png'
 import {
   buildPerformanceOption,
   buildUsageOption,
-  buildTestLineOption,
-  buildTestPieOption
+  buildDailyTrendOption,
+  buildStationRevenuePieOption
 } from './baseData'
 import {
   getDashboardSummary,
   getDashboardPerformance,
-  getDashboardUsage
+  getDashboardUsage,
+  getDashboardDaily
 } from '@/utils/dashboard'
 
 // 只是图标与后端返回的 key 的对应关系，不是业务数据
@@ -117,8 +118,8 @@ const activeName = ref('first')
 
 let chart1 = null // 电桩利用率
 let chart2 = null // 销售业绩
-let chart3 = null // 测试折线图
-let chart4 = null // 测试饼图
+let chart3 = null // 每日订单与收入趋势
+let chart4 = null // 各站收入占比
 
 const iconOf = (key) => CARD_ICONS[key] || actived
 const decimalsOf = (value) => (Number.isInteger(Number(value)) ? 0 : 2)
@@ -144,29 +145,30 @@ const handleTabChange = () => {
   })
 }
 
-const initCharts = (performance, usage) => {
+const initCharts = (performance, usage, daily) => {
   chart1 = echarts.init(document.getElementById('development-map'))
   chart2 = echarts.init(document.getElementById('development-map2'))
   chart3 = echarts.init(document.getElementById('development-map3'))
   chart4 = echarts.init(document.getElementById('development-map4'))
   chart1.setOption(buildUsageOption(usage || {}))
   chart2.setOption(buildPerformanceOption(performance || {}))
-  chart3.setOption(buildTestLineOption())
-  chart4.setOption(buildTestPieOption())
+  chart3.setOption(buildDailyTrendOption(daily || {}))
+  chart4.setOption(buildStationRevenuePieOption(performance || {}))
   window.addEventListener('resize', handleResize)
 }
 
 const loadDashboard = async () => {
   loading.value = true
   try {
-    const [summary, performance, usage] = await Promise.all([
+    const [summary, performance, usage, daily] = await Promise.all([
       getDashboardSummary(),
       getDashboardPerformance(),
-      getDashboardUsage()
+      getDashboardUsage(),
+      getDashboardDaily()
     ])
     cards.value = Array.isArray(summary) ? summary : []
     await nextTick()
-    initCharts(performance || {}, usage || {})
+    initCharts(performance || {}, usage || {}, daily || {})
   } catch (e) {
     ElMessage.error('看板数据加载失败：' + e)
   } finally {

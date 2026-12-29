@@ -161,6 +161,44 @@ public class DashboardServiceImpl implements DashboardService {
 		return result;
 	}
 
+	@Override
+	public Map<String, Object> getDaily() {
+		String sql = """
+				SELECT DATE(start_at) AS stat_date,
+				       COUNT(*) AS orders,
+				       COALESCE(SUM(price), 0) AS revenue
+				FROM charge_order
+				WHERE start_at IS NOT NULL
+				GROUP BY DATE(start_at)
+				ORDER BY stat_date DESC
+				LIMIT 7
+				""";
+
+		List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql);
+		List<String> days = new ArrayList<>();
+		List<Object> orders = new ArrayList<>();
+		List<Object> revenues = new ArrayList<>();
+
+		//查询按日期倒序，返回前端时改成按日期正序
+		for (int i = rows.size() - 1; i >= 0; i--) {
+			Map<String, Object> row = rows.get(i);
+			Object day = row.get("stat_date");
+			Object orderCount = row.get("orders");
+			Object rawRevenue = row.get("revenue");
+
+			days.add(day == null ? "" : day.toString());
+			orders.add(orderCount == null ? 0 : orderCount);
+			BigDecimal revenue = rawRevenue == null ? BigDecimal.ZERO : new BigDecimal(rawRevenue.toString());
+			revenues.add(revenue.setScale(2, RoundingMode.HALF_UP));
+		}
+
+		Map<String, Object> result = new LinkedHashMap<>();
+		result.put("days", days);
+		result.put("orders", orders);
+		result.put("revenue", revenues);
+		return result;
+	}
+
 	/**
 	 * 组装一张统计卡：value 取"最近有数据的那一个月"的值，period 为该月份，total 为累计值。
 	 */

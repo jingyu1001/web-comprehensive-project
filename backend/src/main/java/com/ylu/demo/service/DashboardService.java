@@ -27,4 +27,9 @@ public interface DashboardService {
 	 */
 	Map<String, Object> getUsage();
 
+	/**
+	 * 每日趋势：最近有订单的 7 个日期，统计订单数与充电收入。
+	 */
+	Map<String, Object> getDaily();
+
 }
