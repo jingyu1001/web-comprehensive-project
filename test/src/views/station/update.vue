@@ -49,6 +49,22 @@ import { useRouter ,useRoute} from 'vue-router'
 const router = useRouter()
 const route = useRoute()
 const refForm=ref(ElForm)
+//正则校验
+const validateCoordinate = (rule, value, callback) => {
+  if (value === undefined || value === null || value === '') {
+    callback()
+    return
+  }
+  if (!/^[0-9.,]+$/.test(value)) {
+    callback(new Error('电站位置只能输入数字'))
+    return
+  }
+  if (!/^\d+\.\d+,\d+\.\d+$/.test(value)) {
+    callback(new Error('请输入正确的经纬度坐标'))
+    return
+  }
+  callback()
+}
 //表单校验
 const formRules=ref({
 name:[{
@@ -65,7 +81,12 @@ name:[{
     required:true,
     message:"不能为空",
     trigger:"blur",
-  }],
+  },
+  {
+      validator: validateCoordinate,
+      trigger: ["blur", "change"],
+    }
+  ],
   priceRerHour:[{
     required:true,
     message:"不能为空",
