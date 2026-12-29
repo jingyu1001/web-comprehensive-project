@@ -104,7 +104,7 @@ import {
   getDashboardDaily
 } from '@/utils/dashboard'
 
-// 只是图标与后端返回的 key 的对应关系，不是业务数据
+// 图标与后端返回的 key 的对应关系
 const CARD_ICONS = {
   user: actived,
   revenue: ok,
