@@ -91,10 +91,17 @@ import actived from './images/actived.png'
 import ok from './images/ok.png'
 import overUser from './images/overUser.png'
 import upload from './images/upload.png'
-import { buildTestLineOption, buildTestPieOption } from './baseData'
-import { getOption1, getOption2 } from './baseData1'
-import { getYearlyStats, getHourlyUsage } from '@/utils/chart'
-import { getDashboardSummary } from '@/utils/dashboard'
+import {
+  buildPerformanceOption,
+  buildUsageOption,
+  buildTestLineOption,
+  buildTestPieOption
+} from './baseData'
+import {
+  getDashboardSummary,
+  getDashboardPerformance,
+  getDashboardUsage
+} from '@/utils/dashboard'
 
 // 只是图标与后端返回的 key 的对应关系，不是业务数据
 const CARD_ICONS = {
@@ -137,13 +144,13 @@ const handleTabChange = () => {
   })
 }
 
-const initCharts = (yearlyStats, hourlyUsage) => {
+const initCharts = (performance, usage) => {
   chart1 = echarts.init(document.getElementById('development-map'))
   chart2 = echarts.init(document.getElementById('development-map2'))
   chart3 = echarts.init(document.getElementById('development-map3'))
   chart4 = echarts.init(document.getElementById('development-map4'))
-  chart1.setOption(getOption2(hourlyUsage))
-  chart2.setOption(getOption1(yearlyStats))
+  chart1.setOption(buildUsageOption(usage || {}))
+  chart2.setOption(buildPerformanceOption(performance || {}))
   chart3.setOption(buildTestLineOption())
   chart4.setOption(buildTestPieOption())
   window.addEventListener('resize', handleResize)
@@ -152,14 +159,14 @@ const initCharts = (yearlyStats, hourlyUsage) => {
 const loadDashboard = async () => {
   loading.value = true
   try {
-    const [summary, yearlyStats, hourlyUsage] = await Promise.all([
+    const [summary, performance, usage] = await Promise.all([
       getDashboardSummary(),
-      getYearlyStats(),
-      getHourlyUsage()
+      getDashboardPerformance(),
+      getDashboardUsage()
     ])
     cards.value = Array.isArray(summary) ? summary : []
     await nextTick()
-    initCharts(yearlyStats || {}, hourlyUsage || {})
+    initCharts(performance || {}, usage || {})
   } catch (e) {
     ElMessage.error('看板数据加载失败：' + e)
   } finally {
